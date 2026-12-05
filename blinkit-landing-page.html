@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blinkit — Groceries in Minutes</title>
+<style>
+:root{--green:#078b38;--yellow:#ffd21f;--ink:#171717;--muted:#777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f8f9f6}
+header{height:90px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(7%,calc((100% - 1420px)/2));gap:28px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0000000a}
+.logo{font-size:37px;font-weight:900;letter-spacing:-2.5px;color:#078b38}
+.logo span{color:#f5c400}
+.delivery{min-width:190px}.delivery strong{display:block;font-size:16px}.delivery b{color:var(--green)}.delivery small{display:block;color:#888;margin-top:6px}
+.search{height:52px;max-width:490px;flex:1;background:#f4f5f4;border:1px solid #eee;border-radius:13px;display:flex;align-items:center;padding:0 18px;gap:10px}
+.search span{font-size:21px}.search input{border:0;outline:0;background:transparent;width:100%;font-size:15px}
+.cart{background:var(--green);color:white;border:0;border-radius:12px;padding:16px 24px;font-weight:bold;font-size:14px;cursor:pointer}
+main{max-width:1440px;margin:26px auto;padding:0 24px}
+.hero{min-height:650px;border-radius:28px;background:linear-gradient(110deg,#ffdf43 0%,#ffd21f 60%,#ffc900 100%);display:grid;grid-template-columns:1.2fr .8fr;align-items:center;padding:70px 8%;overflow:hidden;position:relative}
+.hero-copy{max-width:650px;position:relative;z-index:1}
+.hero h1{font-size:clamp(48px,5.3vw,82px);line-height:1.03;letter-spacing:-4px;font-weight:900;margin-bottom:28px}
+.hero h1 .green{color:#078b38}
+.hero p{font-size:19px;line-height:1.65;color:#39321b;max-width:620px;margin-bottom:38px}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.primary{background:var(--green);color:white;text-decoration:none;padding:20px 32px;border-radius:13px;font-weight:800;display:inline-block;transition:.2s}
+.primary:hover{background:#056d2c;transform:translateY(-2px)}
+.timer{background:#fff;color:#222;padding:17px 24px;border-radius:40px;font-weight:700;box-shadow:0 4px 15px #00000010}
+.hero-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:clamp(110px,15vw,205px);filter:drop-shadow(0 12px 8px #8b650033);transform:rotate(-3deg)}
+.art-row{display:flex;gap:16px;align-items:center}
+.categories{padding:60px 0 24px}
+.section-heading{font-size:28px;font-weight:850;margin-bottom:24px}
+.category-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.category{background:#fff;border-radius:18px;padding:22px 12px;text-align:center;box-shadow:0 3px 14px #00000008;transition:.2s}
+.category:hover{transform:translateY(-5px);box-shadow:0 8px 22px #00000012}
+.category .emoji{font-size:42px;margin-bottom:12px}.category strong{font-size:15px}
+.products{padding:42px 0 70px}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:#fff;border:1px solid #eee;border-radius:18px;padding:18px;transition:.2s}
+.product:hover{transform:translateY(-4px);box-shadow:0 8px 22px #00000010}
+.product .pic{height:145px;background:#f8f8f5;border-radius:13px;display:grid;place-items:center;font-size:72px;margin-bottom:15px}
+.product h3{font-size:16px;margin-bottom:7px}.product small{color:#888}.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:17px}
+.product-bottom b{font-size:16px}.add{border:1px solid var(--green);background:#f1fff5;color:var(--green);font-weight:800;padding:9px 18px;border-radius:9px;cursor:pointer}
+footer{text-align:center;padding:28px;background:#fff;color:#777;font-size:13px}
+@media(max-width:900px){header{padding:0 4%;gap:15px}.delivery{display:none}.hero{min-height:540px;padding:55px 6%}.category-grid{grid-template-columns:repeat(3,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){header{height:auto;min-height:76px;flex-wrap:wrap;padding:14px 5%;gap:12px}.logo{font-size:30px}.search{order:3;flex-basis:100%;max-width:none;height:45px}.cart{padding:12px 15px}.hero{grid-template-columns:1fr;min-height:0;padding:48px 7%;border-radius:20px}.hero h1{font-size:49px;letter-spacing:-2.5px}.hero p{font-size:16px}.hero-art{flex-direction:row;font-size:90px;margin-top:24px}.category-grid{grid-template-columns:repeat(2,1fr);gap:12px}.category{padding:18px 8px}.product-grid{gap:12px}.product{padding:12px}.product .pic{height:110px;font-size:55px}.section-heading{font-size:23px}main{padding:0 14px;margin-top:14px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">blink<span>it</span></a>
+  <div class="delivery"><strong>Delivery in <b>10 minutes</b></strong><small>Your location, India ▼</small></div>
+  <label class="search"><span>🔎</span><input id="searchInput" type="search" placeholder="Search for groceries, fruits and more..."></label>
+  <button class="cart" id="cartButton">🛒 Cart (<span id="cartCount">0</span>)</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Groceries.<br><span class="green">Delivered.</span><br>In Minutes.</h1>
+      <p>Everything you need, from fresh fruits to daily essentials. Delivered straight to your doorstep.</p>
+      <div class="actions">
+        <a class="primary" href="#categories">Start Shopping →</a>
+        <span class="timer">⚡ Delivery in 09:54 minutes</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Shopping cart and avocado illustration">
+      <div class="art-row"><span>🛒</span></div><div class="art-row"><span>🥑</span></div>
+    </div>
+  </section>
+  <section class="categories" id="categories">
+    <h2 class="section-heading">Shop by category</h2>
+    <div class="category-grid">
+      <div class="category"><div class="emoji">🍎</div><strong>Fruits</strong></div>
+      <div class="category"><div class="emoji">🥦</div><strong>Vegetables</strong></div>
+      <div class="category"><div class="emoji">🥛</div><strong>Dairy & Eggs</strong></div>
+      <div class="category"><div class="emoji">🍞</div><strong>Bakery</strong></div>
+      <div class="category"><div class="emoji">🥤</div><strong>Cold Drinks</strong></div>
+      <div class="category"><div class="emoji">🍪</div><strong>Snacks</strong></div>
+    </div>
+  </section>
+  <section class="products" id="products">
+    <h2 class="section-heading">Popular near you</h2>
+    <div class="product-grid" id="productGrid">
+      <article class="product" data-name="Fresh red apples"><div class="pic">🍎</div><h3>Fresh Red Apples</h3><small>4 pcs · Fresh fruits</small><div class="product-bottom"><b>₹99</b><button class="add">ADD</button></div></article>
+      <article class="product" data-name="Farm fresh milk"><div class="pic">🥛</div><h3>Farm Fresh Milk</h3><small>1 litre · Dairy</small><div class="product-bottom"><b>₹60</b><button class="add">ADD</button></div></article>
+      <article class="product" data-name="Brown bread"><div class="pic">🍞</div><h3>Brown Bread</h3><small>400 g · Bakery</small><div class="product-bottom"><b>₹45</b><button class="add">ADD</button></div></article>
+      <article class="product" data-name="Fresh avocado"><div class="pic">🥑</div><h3>Fresh Avocado</h3><small>1 pc · Fresh fruits</small><div class="product-bottom"><b>₹79</b><button class="add">ADD</button></div></article>
+    </div>
+  </section>
+</main>
+<footer>Made for a frontend practice project · Blinkit-inspired grocery landing page</footer>
+<script>
+let cart=0;
+document.querySelectorAll('.add').forEach(button=>button.addEventListener('click',()=>{
+  cart++;document.getElementById('cartCount').textContent=cart;
+  button.textContent='ADDED ✓';setTimeout(()=>button.textContent='ADD',900);
+}));
+document.getElementById('cartButton').addEventListener('click',()=>alert('Your cart has '+cart+' item(s).'));
+document.getElementById('searchInput').addEventListener('input',event=>{
+  const term=event.target.value.toLowerCase();
+  document.querySelectorAll('.product').forEach(card=>{
+    card.style.display=card.dataset.name.includes(term)?'':'none';
+  });
+});
+</script>
+</body>
+</html>
